@@ -1,12 +1,18 @@
 import os
-from pathlib import Path
+import streamlit as st
 from dotenv import load_dotenv
 
-# Base project directory (mailmate_ai/)
-BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv()
 
-# Load environment variables from .env file in root directory
-load_dotenv(dotenv_path=BASE_DIR / ".env")
+def get_secret(key: str, default: str = "") -> str:
+    # Pehle local .env / environment variable check karega, phir Streamlit Cloud Secrets
+    val = os.getenv(key)
+    if val:
+        return val
+    try:
+        return str(st.secrets.get(key, default))
+    except Exception:
+        return default
 
 
 class Settings:
