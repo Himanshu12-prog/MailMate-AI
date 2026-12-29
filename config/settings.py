@@ -14,7 +14,7 @@ def get_secret(key: str, default: str = "") -> str:
     except Exception:
         return default
 
-
+BASE_DIR = Path(__file__).resolve().parent.parent
 class Settings:
     APP_NAME: str = os.getenv("APP_NAME", "MailMate AI")
 
