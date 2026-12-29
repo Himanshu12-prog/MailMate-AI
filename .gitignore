@@ -1,0 +1,22 @@
+# Virtual Environment
+venv/
+.venv/
+
+# Secrets & API Keys (NEVER commit these!)
+.env
+credentials.json
+token.json
+
+# Local Database
+data/*.db
+data/*.db-journal
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# VS Code & OS junk
+.vscode/
+.DS_Store
+Thumbs.db
